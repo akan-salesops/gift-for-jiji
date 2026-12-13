@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your gift</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --ink: #1d1b16;
+    --muted: #6b665a;
+    --line: #d8d2c3;
+    --accent: #1f6f43;
+    --accent-ink: #ffffff;
+    --field: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --ink: #f1ede2;
+      --muted: #9a9484;
+      --line: #35322a;
+      --accent: #4fbf82;
+      --accent-ink: #0d1a12;
+      --field: #1d1b16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  main { width: 100%; max-width: 420px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.sub { margin: 0 0 28px; color: var(--muted); }
+  label { display: block; font-size: 0.9rem; margin: 0 0 6px; color: var(--muted); }
+  input {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .error { color: #c0392b; font-size: 0.9rem; min-height: 1.2em; margin: -8px 0 14px; }
+  .hidden { display: none !important; }
+
+  #thief { text-align: center; }
+  #thief .big { font-size: 2.4rem; font-weight: 800; line-height: 1.2; margin: 0 0 18px; }
+  #thief .laugh { font-size: 3rem; letter-spacing: 6px; margin: 0 0 22px; }
+  #thief .nogift { font-size: 1.5rem; font-weight: 700; color: var(--muted); margin: 0; }
+  #thief.show { animation: pop 0.35s ease-out; }
+  @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #thief.show { animation: none; } }
+
+  #thanks { text-align: center; }
+  #thanks h2 { font-size: 1.6rem; margin: 0 0 8px; }
+  #thanks p { color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="formView">
+    <h1>Claim your gift</h1>
+    <p class="sub">Fill in your details and type the amount.</p>
+
+    <label for="name">Account name</label>
+    <input id="name" type="text" autocomplete="name" placeholder="e.g. Akan Okon">
+
+    <label for="bank">Bank</label>
+    <input id="bank" type="text" placeholder="e.g. GTBank">
+
+    <label for="amount">Amount (₦)</label>
+    <input id="amount" type="number" inputmode="numeric" min="0" placeholder="Type in any amount">
+
+    <div class="error" id="error" role="alert"></div>
+    <button id="submitBtn" type="button">Submit</button>
+  </section>
+
+  <section id="thief" class="hidden" aria-live="polite">
+    <p class="big">Are you a thief?</p>
+    <p class="laugh">😂😂😂</p>
+    <p class="nogift">No gift for you.</p>
+  </section>
+
+  <section id="thanks" class="hidden" aria-live="polite">
+    <h2>Details received</h2>
+    <p>Your gift is on the way.</p>
+  </section>
+</main>
+
+<script>
+  var LIMIT = 5000;
+  var formView = document.getElementById('formView');
+  var thief = document.getElementById('thief');
+  var thanks = document.getElementById('thanks');
+  var errorEl = document.getElementById('error');
+
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    var name = document.getElementById('name').value.trim();
+    var bank = document.getElementById('bank').value.trim();
+    var amount = Number(document.getElementById('amount').value);
+
+    if (!name || !bank || !document.getElementById('amount').value) {
+      errorEl.textContent = 'Fill in your name, bank and amount.';
+      return;
+    }
+    errorEl.textContent = '';
+    formView.classList.add('hidden');
+
+    if (amount > LIMIT) {
+      thief.classList.remove('hidden');
+      thief.classList.add('show');
+    } else {
+      thanks.classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>
